@@ -1,0 +1,329 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.birthday-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 50px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    animation: cardEnter 0.8s ease-out;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.title {
+    font-size: 3em;
+    color: #ff1493;
+    margin-bottom: 20px;
+    animation: bounce 1s ease-in-out infinite;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.balloon {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: float 3s ease-in-out infinite;
+}
+
+.balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    width: 2px;
+    height: 40px;
+    background: #333;
+    transform: translateX(-50%);
+}
+
+.balloon-1 {
+    width: 40px;
+    height: 50px;
+    background: #ff69b4;
+    top: 10px;
+    left: 20px;
+    animation-delay: 0s;
+}
+
+.balloon-2 {
+    width: 35px;
+    height: 45px;
+    background: #ffd700;
+    top: 20px;
+    right: 30px;
+    animation-delay: 0.5s;
+}
+
+.balloon-3 {
+    width: 38px;
+    height: 48px;
+    background: #ff6347;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation-delay: 1s;
+}
+
+.balloon-4 {
+    width: 36px;
+    height: 46px;
+    background: #00bfff;
+    top: 15px;
+    right: 80px;
+    animation-delay: 0.3s;
+}
+
+.balloon-5 {
+    width: 39px;
+    height: 49px;
+    background: #32cd32;
+    top: 8px;
+    left: 80px;
+    animation-delay: 0.7s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.message {
+    margin: 30px 0;
+}
+
+.greeting {
+    font-size: 2.2em;
+    color: #764ba2;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.subtext {
+    font-size: 1.1em;
+    color: #666;
+    line-height: 1.6;
+}
+
+.cake {
+    margin: 40px 0;
+    position: relative;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cake-body {
+    width: 100px;
+    height: 80px;
+    background: linear-gradient(to right, #ff69b4, #ff1493);
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+    animation: cakeSway 2s ease-in-out infinite;
+}
+
+@keyframes cakeSway {
+    0%, 100% { transform: rotateZ(-1deg); }
+    50% { transform: rotateZ(1deg); }
+}
+
+.cake-body::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 20px;
+    background: linear-gradient(to right, #ffb6c1, #ff69b4);
+    border-radius: 50% 50% 0 0;
+}
+
+.candle {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 30px;
+    background: #fff44f;
+    border-radius: 4px;
+}
+
+.flame {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 20px;
+    background: linear-gradient(to top, #ff6347, #ffd700, #ffff00);
+    border-radius: 50% 50% 50% 0;
+    animation: flicker 0.3s ease-in-out infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { 
+        box-shadow: 0 0 10px #ff6347;
+        height: 20px;
+    }
+    50% { 
+        box-shadow: 0 0 20px #ffff00;
+        height: 22px;
+    }
+}
+
+.wishes {
+    margin: 30px 0;
+    font-size: 1.1em;
+    color: #555;
+}
+
+.wishes p {
+    margin: 12px 0;
+    animation: slideIn 0.8s ease-out;
+}
+
+.wishes p:nth-child(1) { animation-delay: 0.2s; }
+.wishes p:nth-child(2) { animation-delay: 0.4s; }
+.wishes p:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.celebrate-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    font-weight: bold;
+}
+
+.celebrate-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+.celebrate-btn:active {
+    transform: scale(0.95);
+}
+
+.footer {
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 30px;
+    font-size: 1em;
+    animation: fadeIn 1s ease-out 0.5s both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.confetti {
+    position: fixed;
+    pointer-events: none;
+    animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        opacity: 0;
+        transform: translateY(100vh) rotateZ(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .birthday-card {
+        padding: 30px 20px;
+    }
+
+    .title {
+        font-size: 2.2em;
+    }
+
+    .greeting {
+        font-size: 1.8em;
+    }
+
+    .celebrate-btn {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+}
